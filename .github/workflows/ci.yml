@@ -50,9 +50,12 @@ jobs:
 
       - name: 0 unsafe blocks in src/
         run: |
-          if grep -rn "unsafe" src/ --include="*.rs" | grep -v "^\s*//" | grep -q .; then
+          # Ищем реальные unsafe-выражения, пропускаем комментарии
+          HITS=$(grep -rn "unsafe" src/ --include="*.rs" \
+                 | grep -vE '^\s*[^:]+:[0-9]+:\s*//' || true)
+          if [ -n "$HITS" ]; then
             echo "❌ Found unsafe blocks in src/"
-            grep -rn "unsafe" src/ --include="*.rs"
+            echo "$HITS"
             exit 1
           fi
           echo "✅ 0 unsafe blocks in src/"

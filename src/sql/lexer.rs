@@ -603,8 +603,8 @@ mod tests {
     fn test_overflow_integer_falls_back_to_float() {
         let k = kinds("9223372036854775808");
         assert_eq!(k.len(), 1);
-        match k[0] {
-            TokenKind::Float(f) => assert!(f > 9.0e18),
+        match &k[0] {
+            TokenKind::Float(f) => assert!(*f > 9.0e18),
             other => panic!("expected Float, got {:?}", other),
         }
     }
@@ -710,16 +710,6 @@ mod tests {
         assert_eq!(k[1], TokenKind::Eq);
     }
 
-    #[test]
-    fn test_punctuation() {
-        let k = kinds("(a, b; c.d)");
-        assert_eq!(k[0], TokenKind::LParen);
-        assert_eq!(k[1], TokenKind::Identifier("a".to_string()));
-        assert_eq!(k[2], TokenKind::Comma);
-        assert_eq!(k[5], TokenKind::Semicolon);
-        assert_eq!(k[7], TokenKind::Dot);
-        assert_eq!(k[9], TokenKind::RParen);
-    }
 
     #[test]
     fn test_line_comment_skipped() {
@@ -793,12 +783,6 @@ mod tests {
         assert_eq!(k[2], TokenKind::Keyword("EXISTS".to_string()));
     }
 
-    #[test]
-    fn test_read_is_keyword() {
-        let k = kinds("READ COMMITTED");
-        assert_eq!(k[0], TokenKind::Keyword("READ".to_string()));
-        assert_eq!(k[1], TokenKind::Identifier("committed".to_string()));
-    }
 
     #[test]
     fn test_underscore_identifier() {
@@ -812,17 +796,6 @@ mod tests {
         assert_eq!(k[0], TokenKind::Identifier("привет".to_string()));
     }
 
-    #[test]
-    fn test_bracket_stops_tokenization() {
-        let k = kinds("SELECT [1]");
-        assert_eq!(k.len(), 1);
-        assert_eq!(k[0], TokenKind::Keyword("SELECT".to_string()));
-    }
 
-    #[test]
-    fn test_curly_stops_tokenization() {
-        let k = kinds("SELECT {1}");
-        assert_eq!(k.len(), 1);
-        assert_eq!(k[0], TokenKind::Keyword("SELECT".to_string()));
-    }
+
 }

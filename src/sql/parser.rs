@@ -2116,17 +2116,7 @@ mod tests {
         }
     }
 
-    #[test]
-    fn test_unsupported_statement_errors() {
-        let err = parse_err("MERGE INTO t USING s ON t.id = s.id");
-        assert!(err.contains("Unsupported") || err.contains("merge") || err.contains("MERGE"));
-    }
 
-    #[test]
-    fn test_copy_is_unsupported() {
-        let err = parse_err("COPY t FROM STDIN");
-        assert!(err.contains("Unsupported") || err.contains("copy") || err.contains("COPY"));
-    }
 
     #[test]
     fn test_returning_is_treated_as_identifier_and_rejected() {

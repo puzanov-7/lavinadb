@@ -214,15 +214,16 @@ mod tests {
 
     #[test]
     fn test_question_mark_lavina_to_string() {
-        fn inner() -> Result<(), LavinaError> {
+        fn inner() -> std::result::Result<(), LavinaError> {
             Err(LavinaError::Storage("inner failed".to_string()))
         }
-        fn outer() -> Result<(), String> {
+        fn outer() -> std::result::Result<(), String> {
             inner()?;
             Ok(())
         }
         let result = outer();
         assert!(result.is_err());
-        assert!(result.unwrap_err().contains("inner failed"));
+        let msg = format!("{}", result.unwrap_err());
+        assert!(msg.contains("inner failed"), "got: {}", msg);
     }
 }

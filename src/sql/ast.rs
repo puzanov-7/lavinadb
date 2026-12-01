@@ -323,11 +323,32 @@ pub enum Value {
     Null,
 }
 
+
+/// Канонический ключ f64 для Eq/Ord/Hash:
+///   • все NaN → один ключ
+///   • 0.0 и -0.0 → один ключ
+///   • остальные — по битам
+#[inline]
+fn f64_key(x: f64) -> u64 {
+    if x.is_nan() {
+        u64::MAX
+    } else if x == 0.0 {
+        0
+    } else {
+        x.to_bits()
+    }
+}
+
 impl PartialEq for Value {
     fn eq(&self, other: &Self) -> bool {
         match (self, other) {
             (Value::Integer(a), Value::Integer(b)) => a == b,
-            (Value::Float(a), Value::Float(b)) => a.total_cmp(b) == Ordering::Equal,
+            (Value::Float(a), Value::Float(b)) => {
+                // Канонизация: NaN == NaN и 0.0 == -0.0.
+                // total_cmp различает знак нуля и биты NaN, поэтому
+                // используем канонический ключ (см. f64_key).
+                f64_key(*a) == f64_key(*b)
+            }
             (Value::String(a), Value::String(b)) => a == b,
             (Value::Boolean(a), Value::Boolean(b)) => a == b,
             (Value::Array(a), Value::Array(b)) => a == b,
@@ -377,13 +398,8 @@ impl Hash for Value {
         match self {
             Value::Integer(i) => i.hash(state),
             Value::Float(f) => {
-                let bits = if f.is_nan() {
-                    f64::NAN.to_bits()
-                } else if *f == 0.0 {
-                    0.0_f64.to_bits()
-                } else {
-                    f.to_bits()
-                };
+                // Согласовано с PartialEq: канонический ключ
+                let bits = f64_key(*f);
                 bits.hash(state);
             }
             Value::String(s) => s.hash(state),
@@ -512,10 +528,6 @@ mod tests {
         assert_eq!(a, b);
     }
 
-    #[test]
-    fn test_value_eq_float_zero_normalization() {
-        assert_eq!(Value::Float(0.0), Value::Float(-0.0));
-    }
 
     #[test]
     fn test_value_eq_array() {

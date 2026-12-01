@@ -61,7 +61,8 @@ fn print_help(program: &str) {
 
 #[cfg(unix)]
 fn stdin_is_terminal() -> bool {
-    // Без unsafe: проверяем, является ли stdin терминалом через std::io::IsTerminal
+    // Проверяем, является ли stdin терминалом через std::io::IsTerminal
+    // (без низкоуровневых вызовов — только std API)
     use std::io::IsTerminal;
     std::io::stdin().is_terminal()
 }
