@@ -35,6 +35,25 @@ B-tree indexes, three-valued logic.
 **This is not a SQLite wrapper.** It is a genuine SQL engine implementation
 you can read, audit, and compile yourself.
 
+---
+
+### 🟢 LAVINA is already running in production
+
+| Project | Description | Link |
+|---|---|---|
+| **GRETA** | Financial market analytics platform in Python (Dash + Plotly). LAVINA is used as the server-side store: OHLCV, news, model metrics, forecasts | **[gsign.duckdns.org](https://gsign.duckdns.org/)** |
+
+**GRETA** is an ensemble of 10 ML models for forecasting gold (XAU/USDT) and
+bitcoin (BTC/USDT). The Python server talks to LAVINA over the HTTP
+`/db/execute` protocol, storing all analytics data and forecast results.
+
+> This is not a demo stand — a working product with live exchange data,
+> 200+ news sources, and a model health map.
+
+GRETA source (public part): [github.com/puzanov-7/greta](https://github.com/puzanov-7/greta)
+
+---
+
 ### Three modes (roadmap)
 
 | Mode | Status | What it brings |
@@ -131,6 +150,42 @@ cargo build --release
 CREATE TABLE users (id INT PRIMARY KEY, name TEXT, age INT);
 INSERT INTO users VALUES (1, 'Anna', 34), (2, 'Boris', 29);
 SELECT name, age FROM users WHERE age > 30;
+```
+
+### 🐳 Docker
+
+Prebuilt image: **[ghcr.io/puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)**
+
+```bash
+# Start REPL
+docker run --rm -it ghcr.io/puzanov-7/lavinadb:0.8.0
+
+# Execute SQL from stdin
+echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavinadb:0.8.0
+
+# Build locally
+docker build -t lavina:0.8.0 .
+docker run --rm -it lavina:0.8.0
+```
+
+| Parameter | Value |
+|---|---|
+| **Tags** | `0.8.0`, `latest` |
+| **Size** | 88.5 MB |
+| **Base** | `rust:1-slim` → `debian:bookworm-slim` |
+| **User** | `lavina` (UID 1000, non-root) |
+| **Healthcheck** | `SELECT 1` every 30 s |
+| **Digest** | `sha256:c9797ca6b694...` |
+
+Environment variables:
+
+```bash
+docker run --rm -it \
+  -e LAVINA_MAX_RESULT_ROWS=1000000 \
+  -e LAVINA_EXECUTOR_TIMEOUT_MS=30000 \
+  -e LAVINA_RUNTIME_WORKER_THREADS=4 \
+  -e RUST_LOG=info \
+  ghcr.io/puzanov-7/lavinadb:0.8.0
 ```
 
 ### 📊 Benchmarks

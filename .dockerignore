@@ -1,0 +1,14 @@
+.git
+.gitignore
+target/
+**/*.rs.bk
+evidence/
+*.tsv
+*.csv
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier

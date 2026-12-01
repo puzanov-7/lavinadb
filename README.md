@@ -14,6 +14,7 @@
 [![C deps: 0](https://img.shields.io/badge/C_dependencies-0-brightgreen)](#-безопасность)
 [![LOC](https://img.shields.io/badge/LOC-11_998-blue)]()
 [![License](https://img.shields.io/badge/License-Proprietary-red)](LICENSE)
+[![Docker](https://img.shields.io/badge/ghcr.io-lavinadb%3A0.8.0-2496ED?logo=docker&logoColor=white)](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)
 
 [🌐 www.lavinadb.com](https://www.lavinadb.com) ·
 [🏢 Собственник: квантъ.рф](https://квантъ.рф) ·
@@ -36,6 +37,25 @@ B-tree индексы, трёхзначная логика.
 
 **Это не обёртка над SQLite.** Это собственная реализация SQL-движка,
 которую можно прочитать, проверить и скомпилировать.
+
+---
+
+### 🟢 LAVINA уже работает в продакшене
+
+| Проект | Описание | Ссылка |
+|---|---|---|
+| **GRETA** | Аналитическая платформа финансовых рынков на Python (Dash + Plotly). LAVINA используется как серверное хранилище: OHLCV, новости, метрики моделей, прогнозы | **[gsign.duckdns.org](https://gsign.duckdns.org/)** |
+
+**GRETA** — ансамбль из 10 ML-моделей для прогнозирования золота (XAU/USDT)
+и биткоина (BTC/USDT). Python-сервер обращается к LAVINA по HTTP-протоколу
+`/db/execute`, хранит все аналитические данные и результаты прогнозов.
+
+> Это не демо-стенд — работающий продукт с живыми данными с бирж,
+> 200+ новостными источниками и картой здоровья моделей.
+
+Код GRETA (открытая часть): [github.com/puzanov-7/greta](https://github.com/puzanov-7/greta)
+
+---
 
 ### Три режима (дорожная карта)
 
@@ -135,6 +155,42 @@ INSERT INTO users VALUES (1, 'Анна', 34), (2, 'Борис', 29);
 SELECT name, age FROM users WHERE age > 30;
 ```
 
+### 🐳 Docker
+
+Готовый образ: **[ghcr.io/puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)**
+
+```bash
+# Запустить REPL
+docker run --rm -it ghcr.io/puzanov-7/lavinadb:0.8.0
+
+# Выполнить SQL из stdin
+echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavinadb:0.8.0
+
+# Собрать локально
+docker build -t lavina:0.8.0 .
+docker run --rm -it lavina:0.8.0
+```
+
+| Параметр | Значение |
+|---|---|
+| **Тег** | `0.8.0`, `latest` |
+| **Размер** | 88.5 MB |
+| **Базовый образ** | `rust:1-slim` → `debian:bookworm-slim` |
+| **Пользователь** | `lavina` (UID 1000, non-root) |
+| **Healthcheck** | `SELECT 1` каждые 30 с |
+| **Digest** | `sha256:c9797ca6b694...` |
+
+Переменные окружения:
+
+```bash
+docker run --rm -it \
+  -e LAVINA_MAX_RESULT_ROWS=1000000 \
+  -e LAVINA_EXECUTOR_TIMEOUT_MS=30000 \
+  -e LAVINA_RUNTIME_WORKER_THREADS=4 \
+  -e RUST_LOG=info \
+  ghcr.io/puzanov-7/lavinadb:0.8.0
+```
+
 ### 📊 Бенчмарки
 
 Полный отчёт: [docs/REPORT.pdf](docs/REPORT.pdf)
@@ -225,6 +281,25 @@ B-tree indexes, three-valued logic.
 
 **This is not a SQLite wrapper.** It is a genuine SQL engine implementation
 you can read, audit, and compile yourself.
+
+---
+
+### 🟢 LAVINA is already running in production
+
+| Project | Description | Link |
+|---|---|---|
+| **GRETA** | Financial market analytics platform in Python (Dash + Plotly). LAVINA is used as the server-side store: OHLCV, news, model metrics, forecasts | **[gsign.duckdns.org](https://gsign.duckdns.org/)** |
+
+**GRETA** is an ensemble of 10 ML models for forecasting gold (XAU/USDT) and
+bitcoin (BTC/USDT). The Python server talks to LAVINA over the HTTP
+`/db/execute` protocol, storing all analytics data and forecast results.
+
+> This is not a demo stand — a working product with live exchange data,
+> 200+ news sources, and a model health map.
+
+GRETA source (public part): [github.com/puzanov-7/greta](https://github.com/puzanov-7/greta)
+
+---
 
 ### Three modes (roadmap)
 
@@ -322,6 +397,42 @@ cargo build --release
 CREATE TABLE users (id INT PRIMARY KEY, name TEXT, age INT);
 INSERT INTO users VALUES (1, 'Anna', 34), (2, 'Boris', 29);
 SELECT name, age FROM users WHERE age > 30;
+```
+
+### 🐳 Docker
+
+Prebuilt image: **[ghcr.io/puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)**
+
+```bash
+# Start REPL
+docker run --rm -it ghcr.io/puzanov-7/lavinadb:0.8.0
+
+# Execute SQL from stdin
+echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavinadb:0.8.0
+
+# Build locally
+docker build -t lavina:0.8.0 .
+docker run --rm -it lavina:0.8.0
+```
+
+| Parameter | Value |
+|---|---|
+| **Tags** | `0.8.0`, `latest` |
+| **Size** | 88.5 MB |
+| **Base** | `rust:1-slim` → `debian:bookworm-slim` |
+| **User** | `lavina` (UID 1000, non-root) |
+| **Healthcheck** | `SELECT 1` every 30 s |
+| **Digest** | `sha256:c9797ca6b694...` |
+
+Environment variables:
+
+```bash
+docker run --rm -it \
+  -e LAVINA_MAX_RESULT_ROWS=1000000 \
+  -e LAVINA_EXECUTOR_TIMEOUT_MS=30000 \
+  -e LAVINA_RUNTIME_WORKER_THREADS=4 \
+  -e RUST_LOG=info \
+  ghcr.io/puzanov-7/lavinadb:0.8.0
 ```
 
 ### 📊 Benchmarks

@@ -2,7 +2,6 @@
 name = "lavina"
 version = "0.8.0"
 edition = "2021"
-rust-version = "1.75"
 description = "LAVINA — embedded SQL engine written from scratch in safe Rust (0 unsafe, 0 C SQL dependencies)"
 license = "LicenseRef-Proprietary"
 license-file = "LICENSE"
