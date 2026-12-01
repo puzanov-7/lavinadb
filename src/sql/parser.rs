@@ -864,9 +864,9 @@ impl Parser {
                 let type_name = name.clone();
                 self.advance();
                 return match type_name.to_uppercase().as_str() {
-                    "INT" | "INTEGER" => Ok(DataType::Int),
-                    "FLOAT" => Ok(DataType::Float),
-                    "TEXT" => Ok(DataType::Text),
+                    "INT" | "INTEGER" | "BIGINT" | "SMALLINT" => Ok(DataType::Int),
+                    "FLOAT" | "REAL" | "DOUBLE" | "NUMERIC" | "DECIMAL" => Ok(DataType::Float),
+                    "TEXT" | "VARCHAR" | "CHAR" | "STRING" => Ok(DataType::Text),
                     "BOOL" | "BOOLEAN" => Ok(DataType::Bool),
                     "NULL" => Ok(DataType::Null),
                     _ => Err(format!("Unsupported data type: {}", type_name)),
@@ -876,9 +876,9 @@ impl Parser {
                 let type_name = name.clone();
                 self.advance();
                 return match type_name.to_uppercase().as_str() {
-                    "INT" | "INTEGER" => Ok(DataType::Int),
-                    "FLOAT" => Ok(DataType::Float),
-                    "TEXT" => Ok(DataType::Text),
+                    "INT" | "INTEGER" | "BIGINT" | "SMALLINT" => Ok(DataType::Int),
+                    "FLOAT" | "REAL" | "DOUBLE" | "NUMERIC" | "DECIMAL" => Ok(DataType::Float),
+                    "TEXT" | "VARCHAR" | "CHAR" | "STRING" => Ok(DataType::Text),
                     "BOOL" | "BOOLEAN" => Ok(DataType::Bool),
                     _ => Err(format!("Unsupported data type: {}", type_name)),
                 };

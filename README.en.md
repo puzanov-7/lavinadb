@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo-256.png" alt="LAVINA" width="140" />
+<img src="docs/images/logo-256.png" alt="LAVINA" width="120" />
 
 # LAVINA
 
@@ -10,11 +10,12 @@
 [![Rust](https://img.shields.io/badge/Rust-1.75%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![unsafe: 0](https://img.shields.io/badge/unsafe-0-brightgreen)](#-safety)
 [![C deps: 0](https://img.shields.io/badge/C_dependencies-0-brightgreen)](#-safety)
-[![LOC](https://img.shields.io/badge/LOC-11_998-blue)]()
+[![LOC](https://img.shields.io/badge/LOC-12_000-blue)]()
 [![License](https://img.shields.io/badge/License-Proprietary-red)](LICENSE)
+[![Docker](https://img.shields.io/badge/ghcr.io-lavinadb-2496ED?logo=docker&logoColor=white)](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)
 
 [🌐 www.lavinadb.com](https://www.lavinadb.com) ·
-[🏢 Owner: kvantt.ru](https://квантъ.рф) ·
+[🏢 Owner: квантъ.рф](https://квантъ.рф) ·
 [📄 Evaluation report (PDF)](docs/REPORT.pdf) ·
 [🇷🇺 Русский](README.md)
 
@@ -28,7 +29,7 @@
 
 **LAVINA** is an embedded SQL engine written **from scratch in safe Rust**.
 
-No C/C++ libraries. Zero `unsafe` blocks. 11,998 lines of code across
+No C/C++ libraries. Zero `unsafe` blocks. ~12,000 lines of code across
 22 files — the entire kernel: lexer, parser, executor, transactions,
 B-tree indexes, three-valued logic.
 
@@ -44,8 +45,8 @@ you can read, audit, and compile yourself.
 | **GRETA** | Financial market analytics platform in Python (Dash + Plotly). LAVINA is used as the server-side store: OHLCV, news, model metrics, forecasts | **[gsign.duckdns.org](https://gsign.duckdns.org/)** |
 
 **GRETA** is an ensemble of 10 ML models for forecasting gold (XAU/USDT) and
-bitcoin (BTC/USDT). The Python server talks to LAVINA over the HTTP
-`/db/execute` protocol, storing all analytics data and forecast results.
+bitcoin (BTC/USDT). The Python server talks to LAVINA over HTTP, storing all
+analytics data and forecast results.
 
 > This is not a demo stand — a working product with live exchange data,
 > 200+ news sources, and a model health map.
@@ -99,6 +100,8 @@ This is a **reference implementation of the in-memory kernel** — a
 
 > Per-metric roadmap is in [docs/en/BENCHMARKS.md](docs/en/BENCHMARKS.md).
 
+---
+
 ### 🔒 Commercial version (beta)
 
 The in-memory kernel is only the beginning. The full product includes:
@@ -117,6 +120,8 @@ The in-memory kernel is only the beginning. The full product includes:
 **Status:** closed beta — by agreement with KVANTT LLC.
 📧 [cp@lavinadb.com](mailto:cp@lavinadb.com) · 🌐 [www.lavinadb.com](https://www.lavinadb.com)
 
+---
+
 ### 🛡 Safety
 
 | Check | Result |
@@ -134,10 +139,14 @@ grep -rn "unsafe" src/                    # → empty output
 ldd target/release/lavina                 # → only libc/libm/libgcc_s
 ```
 
+---
+
 ### 🚀 Quick start
 
+**Requirements:** Rust 1.75+ ([rustup.rs](https://rustup.rs))
+
 ```bash
-git clone https://github.com/KVANTT/lavinadb.git
+git clone https://github.com/puzanov-7/lavinadb.git
 cd lavinadb
 
 cargo build --release
@@ -151,6 +160,37 @@ CREATE TABLE users (id INT PRIMARY KEY, name TEXT, age INT);
 INSERT INTO users VALUES (1, 'Anna', 34), (2, 'Boris', 29);
 SELECT name, age FROM users WHERE age > 30;
 ```
+
+**Output:**
+
+```
+Table 'users' created
+(1 rows)
+INSERT 0 2
+(1 rows)
+Anna | 34
+(1 rows)
+```
+
+**Examples:**
+
+```bash
+cargo run --release --example basic    # table + INSERT + SELECT
+cargo run --release --example crud     # UPDATE + DELETE + aggregates
+cargo run --release --example txn      # COMMIT + ROLLBACK
+```
+
+**Supported data types:**
+
+| Type | Aliases |
+|---|---|
+| Integers | `INT`, `INTEGER`, `BIGINT`, `SMALLINT` |
+| Floats | `FLOAT`, `REAL`, `DOUBLE`, `NUMERIC`, `DECIMAL` |
+| Strings | `TEXT`, `VARCHAR`, `CHAR`, `STRING` |
+| Booleans | `BOOL`, `BOOLEAN` |
+| Null | `NULL` |
+
+---
 
 ### 🐳 Docker
 
@@ -175,28 +215,78 @@ docker run --rm -it lavina:0.8.0
 | **Base** | `rust:1-slim` → `debian:bookworm-slim` |
 | **User** | `lavina` (UID 1000, non-root) |
 | **Healthcheck** | `SELECT 1` every 30 s |
-| **Digest** | `sha256:c9797ca6b694...` |
 
-Environment variables:
+---
 
-```bash
-docker run --rm -it \
-  -e LAVINA_MAX_RESULT_ROWS=1000000 \
-  -e LAVINA_EXECUTOR_TIMEOUT_MS=30000 \
-  -e LAVINA_RUNTIME_WORKER_THREADS=4 \
-  -e RUST_LOG=info \
-  ghcr.io/puzanov-7/lavinadb:0.8.0
-```
-
-### 📊 Benchmarks
+### 📊 Benchmarks & tests
 
 Full report: [docs/REPORT.pdf](docs/REPORT.pdf)
 
-Reproduce:
+**Test documentation:** [tests/README.md](tests/README.md)
 
 ```bash
+cd tests/bench
+
+export LAVINA_BIN="$PWD/../../target/release/lavina"
+export SQLITE_BIN="$(command -v sqlite3)"
+
+# All tests (~20 min)
 N=10000 REPEATS=3 LATENCY_QUERIES=1000 SUSTAINED_ROWS=150000 ./run_all.sh
+
+# Or individually
+./bench_ttfq.sh      # time-to-first-query
+./bench_bulk.sh      # bulk insert
+./bench_limits.sh    # feature matrix
+./prove_not_fork.sh  # "not a fork" audit
 ```
+
+**16 tests · 18 scripts · 20+ metrics** — all carrying the copyright
+holder's watermark and comparing against SQLite/Turso.
+
+---
+
+### 📁 Structure
+
+```
+lavinadb/
+├── src/                    # 22 files, ~12,000 lines
+│   ├── lib.rs              # public API
+│   ├── main.rs             # CLI + REPL
+│   ├── database.rs         # Database, Session
+│   ├── config.rs           # configuration
+│   ├── error.rs            # LavinaError
+│   ├── types.rs            # SharedStorage
+│   ├── disk/
+│   │   ├── btree_index.rs  # B-tree indexes
+│   │   └── storage.rs      # Storage trait, MemoryStorage
+│   ├── metadata/           # MetadataStore
+│   └── sql/
+│       ├── ast.rs          # Statement, Expr, Value
+│       ├── tokens.rs       # TokenKind
+│       ├── lexer.rs        # tokenization
+│       ├── parser.rs       # recursive descent
+│       ├── ddl.rs          # CREATE/DROP TABLE/INDEX
+│       ├── executor.rs     # execution pipeline
+│       ├── functions.rs    # functions and aggregates
+│       ├── constraints.rs  # PK, UNIQUE, NOT NULL
+│       ├── logic_3vl.rs    # 3VL (NULL semantics)
+│       └── prepared.rs     # prepared statements
+├── docs/
+│   ├── REPORT.pdf          # ⭐ evaluation report
+│   ├── ru/                 # documentation (Russian)
+│   ├── en/                 # documentation (English)
+│   └── images/             # logo, benchmark screenshots
+├── examples/               # basic, crud, txn
+├── tests/
+│   ├── README.md           # test documentation (RU + EN)
+│   └── bench/              # 18 test scripts
+├── bench_*.sh              # benchmark scripts (root)
+├── prove_not_fork.sh       # "not a fork" audit
+├── LICENSE                 # proprietary (EN + RU)
+└── README.md               # this file
+```
+
+---
 
 ### 📜 License
 
@@ -214,6 +304,8 @@ distribution, use commercially, deploy in production, or offer as SaaS.
 
 **Commercial licensing:** [cp@lavinadb.com](mailto:cp@lavinadb.com)
 
+---
+
 ### 📞 Contacts
 
 | | |
@@ -222,6 +314,7 @@ distribution, use commercially, deploy in production, or offer as SaaS.
 | 📧 **Email** | [cp@lavinadb.com](mailto:cp@lavinadb.com) |
 | 🏢 **Owner** | [квантъ.рф](https://квантъ.рф) · KVANTT LLC |
 | 👤 **Author** | Puzanov Andrey Anatolyevich |
+| 🐙 **GitHub** | [puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb) |
 
 ---
 
