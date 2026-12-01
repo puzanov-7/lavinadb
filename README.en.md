@@ -7,7 +7,7 @@
 ### The first embedded SQL database written entirely in safe Rust
 ### with zero C dependencies and zero unsafe blocks
 
-[![Rust](https://img.shields.io/badge/Rust-1.75%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![unsafe: 0](https://img.shields.io/badge/unsafe-0-brightgreen)](#-safety)
 [![C deps: 0](https://img.shields.io/badge/C_dependencies-0-brightgreen)](#-safety)
 [![LOC](https://img.shields.io/badge/LOC-12_000-blue)]()
@@ -203,7 +203,7 @@ ldd target/release/lavina                 # → only libc/libm/libgcc_s
 
 ### 🚀 Quick start
 
-**Requirements:** Rust 1.75+ ([rustup.rs](https://rustup.rs))
+**Requirements:** Rust 1.85+ ([rustup.rs](https://rustup.rs))
 
 ```bash
 git clone https://github.com/puzanov-7/lavinadb.git
