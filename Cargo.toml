@@ -1,0 +1,55 @@
+[package]
+name = "lavina"
+version = "0.8.0"
+edition = "2021"
+rust-version = "1.75"
+description = "LAVINA — embedded SQL engine written from scratch in safe Rust (0 unsafe, 0 C SQL dependencies)"
+license = "LicenseRef-Proprietary"
+license-file = "LICENSE"
+authors = ["Puzanov Andrey Anatolyevich (Пузанов Андрей Анатольевич)"]
+repository = "https://github.com/KVANTT/lavinadb"
+homepage = "https://www.lavinadb.com"
+documentation = "https://www.lavinadb.com/docs"
+readme = "README.md"
+keywords = ["database", "embedded", "sql", "in-memory", "rust"]
+categories = ["database-implementations"]
+publish = false
+
+[lib]
+name = "lavina"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "lavina"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time", "sync", "io-util", "io-std", "signal"] }
+async-trait = "0.1"
+async-recursion = "1"
+
+parking_lot = "0.12"
+dashmap = "6"
+ahash = "0.8"
+smallvec = { version = "1", features = ["union"] }
+
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+
+serde = { version = "1", features = ["derive"] }
+
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+regex = "1"
+num_cpus = "1"
+dotenvy = "0.15"
+hex = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+strip = "symbols"

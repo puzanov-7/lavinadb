@@ -1,0 +1,25 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Секреты
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Бенчмарки (генерируемые)
+evidence/
+*.tsv
+*.csv
+report.md

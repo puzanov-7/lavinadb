@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="LAVINA">
+  <title>LAVINA — embedded SQL engine in safe Rust</title>
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="lg2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <!-- щит: безопасность (0 unsafe) -->
+  <path d="M64 8 L112 28 V64 C112 92 90 112 64 120 C38 112 16 92 16 64 V28 Z"
+        fill="#0b1220" stroke="url(#lg)" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- "L" + поток данных -->
+  <path d="M44 38 V82 H72" fill="none" stroke="url(#lg2)" stroke-width="9"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- WAL/pages: три полосы -->
+  <rect x="80" y="40" width="16" height="6" rx="3" fill="#f97316" opacity="0.95"/>
+  <rect x="80" y="54" width="12" height="6" rx="3" fill="#fb923c" opacity="0.8"/>
+  <rect x="80" y="68" width="8" height="6" rx="3" fill="#fdba74" opacity="0.6"/>
+
+  <!-- точка «живое ядро» -->
+  <circle cx="76" cy="86" r="5" fill="#f97316"/>
+</svg>

@@ -1,0 +1,608 @@
+PROPRIETARY SOFTWARE LICENSE AGREEMENT
+ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ НА ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ
+
+Copyright (c) 2026 KVANTT LLC (ООО «КВАНТТ»). All rights reserved.
+Copyright (c) 2026 ООО «КВАНТТ» (KVANTT LLC). Все права защищены.
+
+PROJECT:        Lavina / Проект: Lavina
+VERSION:        0.8.0 (Reference Implementation)
+WATERMARK:      v0.0
+CREATED:        12.11.2026
+LICENSOR:       KVANTT LLC (ООО «КВАНТТ»),
+                ИНН 5024262519, ОГРН 1265000044748,
+                юридический адрес: согласно ЕГРЮЛ (ОГРН 1265000044748)
+                (далее — "Правообладатель" / "Licensor")
+AUTHOR:         Пузанов Андрей Анатольевич (Puzanov Andrey Anatolyevich)
+CONTACT:        cp@lavinadb.com · www.lavinadb.com
+JURISDICTION:   Российская Федерация / Russian Federation
+
+THIS IS A LEGALLY BINDING AGREEMENT. BY DOWNLOADING, COPYING, COMPILING,
+OR USING THE SOFTWARE, YOU AGREE TO BE BOUND BY ITS TERMS. IF YOU DO NOT
+AGREE, YOU MUST IMMEDIATELY CEASE ALL USE AND DELETE ALL COPIES.
+
+НАСТОЯЩЕЕ СОГЛАШЕНИЕ ИМЕЕТ ЮРИДИЧЕСКУЮ СИЛУ. ЗАГРУЖАЯ, КОПИРУЯ,
+КОМПИЛИРУЯ ИЛИ ИСПОЛЬЗУЯ ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ, ВЫ СОГЛАШАЕТЕСЬ С
+ЕГО УСЛОВИЯМИ. ЕСЛИ ВЫ НЕ СОГЛАСНЫ, ВЫ ОБЯЗАНЫ НЕМЕДЛЕННО ПРЕКРАТИТЬ
+ЛЮБОЕ ИСПОЛЬЗОВАНИЕ И УДАЛИТЬ ВСЕ КОПИИ.
+
+================================================================================
+1. DEFINITIONS / ОПРЕДЕЛЕНИЯ
+================================================================================
+
+1.1. "Software" means the Lavina Reference Implementation source code, object code, documentation,
+build scripts, benchmarks, test suites, and any accompanying materials
+provided by the Licensor under this License.
+"Программное обеспечение" (ПО) означает исходный код, объектный код,
+документацию, сборочные скрипты, бенчмарки, наборы тестов и любые
+сопутствующие материалы Lavina Reference Implementation, предоставляемые Правообладателем по
+настоящей Лицензии.
+
+1.2. "Licensor" means KVANTT LLC (ООО «КВАНТТ»), a legal entity registered
+in the Russian Federation under INN 5024262519, OGRN 1265000044748, acting
+as the sole holder of the exclusive rights to the Software.
+"Правообладатель" означает ООО «КВАНТТ» (KVANTT LLC), юридическое лицо,
+зарегистрированное в Российской Федерации с ИНН 5024262519,
+ОГРН 1265000044748, являющееся единственным обладателем исключительных
+прав на ПО.
+
+1.3. "Author" means Puzanov Andrey Anatolyevich, the individual who created
+the Software by his own creative effort.
+"Автор" означает Пузанова Андрея Анатольевича, физическое лицо, создавшее
+ПО своим творческим трудом.
+
+1.4. "You" means any individual or legal entity exercising rights under
+this License.
+"Вы" означает любое физическое или юридическое лицо, осуществляющее права
+по настоящей Лицензии.
+
+1.5. "Evaluation or Educational Use" means personal, non-commercial
+familiarization with the Software, studying its source code, compiling it
+locally, and running it for the purpose of learning or academic research.
+"Ознакомительное или учебное использование" означает личное,
+некоммерческое ознакомление с ПО, изучение его исходного кода, локальную
+компиляцию и запуск в целях обучения или академического исследования.
+
+1.6. "Commercial Use" means any use for direct or indirect commercial
+advantage, including, without limitation: integration into a product or
+service offered for sale, use in internal business operations, use to
+provide services to third parties for a fee, use in SaaS or embedded
+offerings, or use in any production environment.
+"Коммерческое использование" означает любое использование для получения
+прямой или косвенной коммерческой выгоды, включая, помимо прочего:
+интеграцию в продукт или услугу, предлагаемые к продаже, использование во
+внутренней хозяйственной деятельности, использование для оказания услуг
+третьим лицам за плату, использование в SaaS- или встраиваемых решениях,
+либо использование в производственной среде.
+
+1.7. "Derivative Work" means any work that is based on the Software or any
+part thereof, including modifications, adaptations, translations,
+extensions, and any work that incorporates the Software's source code in
+whole or in part.
+"Производное произведение" означает любое произведение, основанное на ПО
+или его части, включая модификации, адаптации, переводы, расширения и
+любые произведения, включающие исходный код ПО полностью или частично.
+
+1.8. "Watermark" means the authorship, copyright, and provenance markers
+embedded in the Software, including source headers, constant identifiers
+such as `LAVINA_WATERMARK_BYTES`, the `FINGERPRINT` string, and any
+runtime provenance trace.
+"Водяной знак" означает маркеры авторства, копирайта и происхождения,
+встроенные в ПО, включая заголовки в исходных файлах, константные
+идентификаторы, такие как `LAVINA_WATERMARK_BYTES`, строку `FINGERPRINT`
+и любые runtime-трассировки происхождения.
+
+================================================================================
+2. GRANT OF RIGHTS / ПРЕДОСТАВЛЕНИЕ ПРАВ
+================================================================================
+
+2.1. Subject to the terms of this License, the Licensor grants You a
+personal, non-exclusive, non-transferable, non-sublicensable, revocable,
+limited license to:
+В соответствии с условиями настоящей Лицензии Правообладатель предоставляет
+Вам личную, неисключительную, непередаваемую, без права сублицензирования,
+отзывную, ограниченную лицензию на:
+
+  (a) read, study, and analyze the source code of the Software for
+      Evaluation or Educational Use;
+      чтение, изучение и анализ исходного кода ПО в целях
+      ознакомительного или учебного использования;
+
+  (b) compile and run the Software locally for personal evaluation or
+      in an academic setting, provided that the Software is never
+      distributed, shared, or made available to any third party;
+      компиляцию и локальный запуск ПО для личной оценки или в
+      академической среде при условии, что ПО никогда не
+      распространяется, не передаётся и не становится доступным
+      третьим лицам;
+
+  (c) create a limited number of local backup copies of the Software
+      for the sole purpose of disaster recovery, provided that all
+      backup copies remain subject to this License and are destroyed
+      upon termination.
+      создание ограниченного числа локальных резервных копий ПО
+      исключительно в целях восстановления после сбоя, при условии,
+      что все резервные копии остаются предметом настоящей Лицензии
+      и уничтожаются при её прекращении.
+
+2.2. This License is granted for the territory of the entire world,
+subject to the laws of the Russian Federation and applicable
+international treaties, including the Berne Convention for the
+Protection of Literary and Artistic Works and the WIPO Copyright Treaty.
+Настоящая Лицензия предоставляется на территории всего мира, с
+соблюдением законодательства Российской Федерации и применимых
+международных договоров, включая Бернскую конвенцию об охране
+литературных и художественных произведений и Договор ВОИС по авторскому
+праву.
+
+2.3. The Software is provided solely for familiarization and educational
+purposes. It is NOT intended for production use, safety-critical systems,
+or any commercial deployment.
+ПО предоставляется исключительно в целях ознакомления и обучения. Оно
+НЕ предназначено для производственного использования, систем,
+критически важных для безопасности, или любого коммерческого
+развертывания.
+
+2.4. No rights are granted to the Software's name "Lavina", its logos,
+trade dress, or any other trademark of the Licensor. All trademark
+rights are reserved exclusively by the Licensor.
+Никакие права не предоставляются на наименование ПО "Lavina", его
+логотипы, торговое оформление или любые иные товарные знаки
+Правообладателя. Все права на товарные знаки сохраняются
+исключительно за Правообладателем.
+
+================================================================================
+3. RESTRICTIONS / ОГРАНИЧЕНИЯ
+================================================================================
+
+You MAY NOT, and You may not permit or enable any third party to:
+ВЫ НЕ ВПРАВЕ, и не вправе разрешать или позволять любому третьему лицу:
+
+  (a) copy, reproduce, distribute, publish, upload, post, transmit,
+      sublicense, sell, rent, lease, lend, or otherwise transfer the
+      Software, in whole or in part, in source or binary form, whether
+      for consideration or free of charge;
+      копировать, воспроизводить, распространять, публиковать,
+      загружать, размещать, передавать, сублицензировать, продавать,
+      сдавать в аренду, предоставлять внаем, давать взаймы или иным
+      образом передавать ПО, полностью или частично, в исходной или
+      бинарной форме, как за вознаграждение, так и безвозмездно;
+
+  (b) modify, adapt, translate, alter, or create Derivative Works based
+      on the Software, except for local evaluation changes that are
+      never distributed or made available to any third party;
+      изменять, адаптировать, переводить, видоизменять или создавать
+      Производные произведения на основе ПО, за исключением локальных
+      изменений для оценки, которые никогда не распространяются и не
+      становятся доступными третьим лицам;
+
+  (c) use the Software, in whole or in part, for any Commercial Use;
+      использовать ПО, полностью или частично, для любого
+      Коммерческого использования;
+
+  (d) use the Software in any production, safety-critical, medical,
+      aviation, nuclear, or automotive system, or in any system where
+      failure could result in personal injury, death, or significant
+      property damage;
+      использовать ПО в любой производственной системе, системе,
+      критически важной для безопасности, медицинской, авиационной,
+      ядерной или автомобильной системе, либо в любой системе, сбой
+      которой может привести к травме, смерти или значительному
+      материальному ущербу;
+
+  (e) remove, alter, obscure, or circumvent any copyright, license,
+      attribution, Watermark, or proprietary notices contained in the
+      Software;
+      удалять, изменять, скрывать или обходить любые уведомления об
+      авторских правах, лицензии, атрибуции, водяном знаке или праве
+      собственности, содержащиеся в ПО;
+
+  (f) use the Software to develop, market, or distribute a competing
+      product, service, or open-source project, or to derive the
+      architecture, algorithms, or design ideas of the Software for
+      such purposes;
+      использовать ПО для разработки, продвижения или распространения
+      конкурирующего продукта, услуги или open-source проекта, либо
+      для извлечения архитектуры, алгоритмов или идей дизайна ПО в
+      таких целях;
+
+  (g) reverse engineer, decompile, disassemble, or otherwise attempt to
+      derive the source code of the Software, except to the extent
+      expressly permitted by applicable law (including Article 1280 of
+      the Civil Code of the Russian Federation for interoperability
+      purposes, and only if such interoperability cannot be achieved
+      otherwise);
+      подвергать ПО обратному проектированию, декомпиляции,
+      дизассемблированию или иным попыткам получения исходного кода,
+      за исключением случаев, прямо разрешенных применимым
+      законодательством (включая статью 1280 ГК РФ в целях
+      обеспечения совместимости и только если такая совместимость
+      не может быть достигнута иным способом);
+
+  (h) use the Software in any manner that infringes the Licensor's
+      intellectual property rights, or that violates any applicable
+      law or regulation;
+      использовать ПО любым способом, нарушающим права
+      интеллектуальной собственности Правообладателя или
+      противоречащим применимому закону или нормативному акту;
+
+  (i) disclose the Software or any part thereof to any person or entity
+      that has not accepted the terms of this License.
+      раскрывать ПО или любую его часть любому лицу, которое не
+      приняло условия настоящей Лицензии.
+
+The Licensor reserves all rights not expressly granted herein. No rights
+are granted by implication, estoppel, or otherwise.
+Правообладатель сохраняет за собой все права, прямо не предоставленные
+настоящей Лицензией. Никакие права не предоставляются путем
+подразумевания, эстоппеля или иным образом.
+
+================================================================================
+4. INTELLECTUAL PROPERTY / ИНТЕЛЛЕКТУАЛЬНАЯ СОБСТВЕННОСТЬ
+================================================================================
+
+4.1. The Software is a work of authorship protected by copyright laws of
+the Russian Federation, international copyright treaties (including the
+Berne Convention and the WIPO Copyright Treaty), and other applicable
+laws and regulations worldwide.
+ПО является произведением, охраняемым законодательством об авторском
+праве Российской Федерации, международными договорами об авторском праве
+(включая Бернскую конвенцию и Договор ВОИС по авторскому праву) и иными
+применимыми законами и нормативными актами в мире.
+
+4.2. The exclusive rights to the Software belong solely and exclusively
+to the Licensor. The Author retains the non-transferable right of
+authorship, including the right to be identified as the author, and the
+right to the integrity of the work. All economic rights, including but
+not limited to the rights of reproduction, distribution, public display,
+modification, translation, and any other form of exploitation, are held
+exclusively by the Licensor.
+Исключительные права на ПО принадлежат исключительно и только
+Правообладателю. Автор сохраняет неотчуждаемое право авторства, включая
+право признаваться автором произведения, и право на неприкосновенность
+произведения. Все имущественные права, включая, помимо прочего, права
+на воспроизведение, распространение, публичный показ, переработку,
+перевод и любые иные формы использования, принадлежат исключительно
+Правообладателю.
+
+4.3. The source code of the Software constitutes a trade secret (know-how)
+within the meaning of Article 1465 of the Civil Code of the Russian
+Federation. You agree to maintain its confidentiality in perpetuity,
+including after termination of this License, and to take reasonable
+measures to prevent unauthorized access to the Software.
+Исходный код ПО является секретом производства (ноу-хау) в смысле
+статьи 1465 ГК РФ. Вы обязуетесь сохранять его конфиденциальность
+бессрочно, в том числе после прекращения действия настоящей Лицензии, и
+принимать разумные меры для предотвращения несанкционированного доступа
+к ПО.
+
+4.4. The Licensor is the sole and exclusive owner of the Software's name,
+trademarks, domain names, and any related branding. Only the Licensor may:
+Правообладатель является единственным и исключительным собственником
+наименования ПО, товарных знаков, доменных имен и любого связанного
+брендинга. Только Правообладатель вправе:
+
+  (a) distribute the Software to third parties;
+      распространять ПО среди третьих лиц;
+
+  (b) grant commercial or non-commercial licenses to third parties;
+      выдавать коммерческие или некоммерческие лицензии третьим лицам;
+
+  (c) sell, assign, or otherwise transfer ownership of the Software;
+      продавать, уступать или иным образом передавать право
+      собственности на ПО;
+
+  (d) publish modified versions of the Software;
+      публиковать модифицированные версии ПО;
+
+  (e) register the Software, its name, or related trademarks in any
+      jurisdiction, including the Russian Federation (Rospatent),
+      WIPO, EUIPO, USPTO, or any other national or regional office.
+      регистрировать ПО, его наименование или связанные товарные
+      знаки в любой юрисдикции, включая Российскую Федерацию
+      (Роспатент), ВОИС, EUIPO, USPTO или любое иное национальное
+      или региональное ведомство.
+
+4.5. The Author has transferred all exclusive rights to the Software to
+the Licensor under a separate written agreement (contract of alienation
+of exclusive right) in accordance with Article 1285 of the Civil Code of
+the Russian Federation. The Author confirms that he retains authorship
+rights but has no economic rights to the Software, and may not license,
+distribute, or commercially exploit the Software without the Licensor's
+express written consent.
+Автор передал все исключительные права на ПО Правообладателю на основании
+отдельного письменного договора (договора об отчуждении исключительного
+права) в соответствии со статьей 1285 ГК РФ. Автор подтверждает, что
+сохраняет права авторства, но не обладает имущественными правами на ПО,
+и не вправе лицензировать, распространять или коммерчески использовать
+ПО без явного письменного согласия Правообладателя.
+
+4.6. The Watermark (see §1.8) is an integral part of the Software and is
+protected under §4.1–4.5. Its removal, alteration, or circumvention is
+strictly prohibited under §3(e).
+Водяной знак (см. §1.8) является неотъемлемой частью ПО и охраняется в
+соответствии с §4.1–4.5. Его удаление, изменение или обход строго
+запрещены в соответствии с §3(e).
+
+================================================================================
+5. NO WARRANTY / ОТСУТСТВИЕ ГАРАНТИЙ
+================================================================================
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, QUIET
+ENJOYMENT, ACCURACY, AND NON-INFRINGEMENT.
+ПО ПРЕДОСТАВЛЯЕТСЯ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ
+ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, ПОМИМО ПРОЧЕГО, ГАРАНТИИ ТОВАРНОЙ
+ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ, ПРАВОВОГО ТИТУЛА,
+СПОКОЙНОГО ВЛАДЕНИЯ, ТОЧНОСТИ И НЕНАРУШЕНИЯ ПРАВ ТРЕТЬИХ ЛИЦ.
+
+THE LICENSOR DOES NOT WARRANT THAT THE SOFTWARE IS FREE OF ERRORS,
+VULNERABILITIES, DEFECTS, OR THAT IT WILL OPERATE UNINTERRUPTED OR BE
+COMPATIBLE WITH ANY PARTICULAR HARDWARE OR SOFTWARE ENVIRONMENT.
+ПРАВООБЛАДАТЕЛЬ НЕ ГАРАНТИРУЕТ, ЧТО ПО НЕ СОДЕРЖИТ ОШИБОК, УЯЗВИМОСТЕЙ,
+ДЕФЕКТОВ ИЛИ БУДЕТ РАБОТАТЬ БЕСПЕРЕБОЙНО И БУДЕТ СОВМЕСТИМО С ЛЮБОЙ
+КОНКРЕТНОЙ АППАРАТНОЙ ИЛИ ПРОГРАММНОЙ СРЕДОЙ.
+
+THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE SOFTWARE IS
+WITH YOU. SHOULD THE SOFTWARE PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR, OR CORRECTION.
+ВЕСЬ РИСК, СВЯЗАННЫЙ С КАЧЕСТВОМ И ПРОИЗВОДИТЕЛЬНОСТЬЮ ПО, ЛЕЖИТ НА
+ВАС. ЕСЛИ ПО ОКАЖЕТСЯ ДЕФЕКТНЫМ, ВЫ НЕСЕТЕ РАСХОДЫ НА ВСЕ НЕОБХОДИМОЕ
+ОБСЛУЖИВАНИЕ, РЕМОНТ ИЛИ ИСПРАВЛЕНИЕ.
+
+================================================================================
+6. LIMITATION OF LIABILITY / ОГРАНИЧЕНИЕ ОТВЕТСТВЕННОСТИ
+================================================================================
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+THE LICENSOR, ITS OFFICERS, DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION; OR LOSS OF GOODWILL) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE), PRODUCT LIABILITY, OR OTHERWISE, ARISING IN ANY
+WAY OUT OF THE USE OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.
+В МАКСИМАЛЬНОЙ СТЕПЕНИ, ДОПУСКАЕМОЙ ПРИМЕНИМЫМ ЗАКОНОДАТЕЛЬСТВОМ,
+ПРАВООБЛАДАТЕЛЬ, ЕГО ДОЛЖНОСТНЫЕ ЛИЦА, ДИРЕКТОРА, СОТРУДНИКИ И
+АГЕНТЫ НИ ПРИ КАКИХ ОБСТОЯТЕЛЬСТВАХ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА ЛЮБЫЕ
+ПРЯМЫЕ, КОСВЕННЫЕ, СЛУЧАЙНЫЕ, ОСОБЫЕ, ШТРАФНЫЕ ИЛИ ПОСЛЕДУЮЩИЕ
+УБЫТКИ (ВКЛЮЧАЯ, ПОМИМО ПРОЧЕГО, ПРИОБРЕТЕНИЕ ЗАМЕНЯЮЩИХ ТОВАРОВ ИЛИ
+УСЛУГ; ПОТЕРЮ ДАННЫХ ИЛИ ПРИБЫЛИ; ПРЕРЫВАНИЕ ДЕЯТЕЛЬНОСТИ; ПОТЕРЮ
+ДЕЛОВОЙ РЕПУТАЦИИ), ВОЗНИКШИЕ ЛЮБЫМ ОБРАЗОМ ВСЛЕДСТВИЕ ИСПОЛЬЗОВАНИЯ
+ИЛИ НЕВОЗМОЖНОСТИ ИСПОЛЬЗОВАНИЯ ПО, ДАЖЕ ЕСЛИ БЫЛ ПРЕДУПРЕЖДЕН О
+ВОЗМОЖНОСТИ ТАКИХ УБЫТКОВ.
+
+IN NO EVENT SHALL THE LICENSOR'S TOTAL AGGREGATE LIABILITY ARISING OUT
+OF OR RELATING TO THIS LICENSE EXCEED THE AMOUNT, IF ANY, ACTUALLY PAID
+BY YOU TO THE LICENSOR FOR THE SOFTWARE.
+НИ ПРИ КАКИХ ОБСТОЯТЕЛЬСТВАХ СОВОКУПНАЯ ОТВЕТСТВЕННОСТЬ
+ПРАВООБЛАДАТЕЛЯ, ВОЗНИКАЮЩАЯ ИЗ НАСТОЯЩЕЙ ЛИЦЕНЗИИ ИЛИ В СВЯЗИ С НЕЙ,
+НЕ ПРЕВЫШАЕТ СУММЫ, ЕСЛИ ТАКОВАЯ ИМЕЛА МЕСТО, ФАКТИЧЕСКИ УПЛАЧЕННОЙ
+ВАМИ ПРАВООБЛАДАТЕЛЮ ЗА ПО.
+
+================================================================================
+7. INDEMNIFICATION / ВОЗМЕЩЕНИЕ УБЫТКОВ
+================================================================================
+
+You agree to indemnify, defend, and hold harmless the Licensor and its
+officers, directors, employees, and agents from and against any and all
+claims, liabilities, damages, losses, costs, and expenses (including
+reasonable attorneys' fees) arising out of or in any way connected with
+Your breach of this License or Your unauthorized use of the Software.
+Вы обязуетесь возместить убытки, защищать и освобождать от
+ответственности Правообладателя и его должностных лиц, директоров,
+сотрудников и агентов от любых претензий, обязательств, убытков,
+потерь, издержек и расходов (включая разумные расходы на юридическую
+помощь), возникающих в связи с нарушением Вами настоящей Лицензии или
+несанкционированным использованием ПО.
+
+================================================================================
+8. TERM AND TERMINATION / СРОК ДЕЙСТВИЯ И ПРЕКРАЩЕНИЕ
+================================================================================
+
+8.1. This License is effective until terminated.
+Настоящая Лицензия действует до момента её прекращения.
+
+8.2. You may terminate this License at any time by ceasing all use of
+the Software and destroying all copies in Your possession or control.
+Вы можете прекратить действие настоящей Лицензии в любое время,
+прекратив любое использование ПО и уничтожив все копии, находящиеся в
+Вашем владении или под Вашим контролем.
+
+8.3. This License terminates automatically, without notice, if You
+breach any term of this License, including any restriction on
+redistribution, modification, or Commercial Use.
+Настоящая Лицензия прекращается автоматически, без уведомления, в
+случае нарушения Вами любого условия, включая любое ограничение на
+распространение, модификацию или Коммерческое использование.
+
+8.4. The Licensor may terminate this License immediately upon written
+notice if You breach any term.
+Правообладатель может прекратить действие настоящей Лицензии
+немедленно на основании письменного уведомления в случае нарушения
+Вами любого условия.
+
+8.5. Upon termination, You MUST:
+При прекращении действия Лицензии Вы ОБЯЗАНЫ:
+
+  (a) immediately cease all use of the Software;
+      немедленно прекратить любое использование ПО;
+
+  (b) destroy all copies of the Software and any Derivative Works in
+      Your possession, custody, or control, in whatever form (source,
+      binary, backup, or other);
+      уничтожить все копии ПО и любые Производные произведения,
+      находящиеся в Вашем владении, на хранении или под Вашим
+      контролем, в любой форме (исходная, бинарная, резервная или
+      иная);
+
+  (c) certify such destruction in writing to the Licensor upon request.
+      подтвердить такое уничтожение в письменной форме по запросу
+      Правообладателя.
+
+8.6. Sections 4, 5, 6, 7, 9, and 10 survive termination.
+Разделы 4, 5, 6, 7, 9 и 10 сохраняют силу после прекращения действия
+Лицензии.
+
+================================================================================
+9. GOVERNING LAW AND DISPUTE RESOLUTION /
+   ПРИМЕНИМОЕ ПРАВО И РАЗРЕШЕНИЕ СПОРОВ
+================================================================================
+
+9.1. This License shall be governed by and construed in accordance with
+the laws of the Russian Federation, without regard to its
+conflict-of-laws principles.
+Настоящая Лицензия регулируется и толкуется в соответствии с
+законодательством Российской Федерации, без учёта коллизионных норм.
+
+9.2. Any dispute, controversy, or claim arising out of or in connection
+with this License, including any question regarding its existence,
+validity, or termination, shall be submitted to the exclusive
+jurisdiction of the commercial court (arbitration court) of the Russian
+Federation at the Licensor's location, in accordance with the
+Arbitration Procedure Code of the Russian Federation.
+Любой спор, разногласие или претензия, возникающие из настоящей
+Лицензии или в связи с ней, включая любой вопрос относительно её
+существования, действительности или прекращения, подлежат передаче на
+рассмотрение в исключительную юрисдикцию арбитражного суда Российской
+Федерации по месту нахождения Правообладателя в соответствии с
+Арбитражным процессуальным кодексом Российской Федерации.
+
+9.3. Prior to filing any claim, the parties shall attempt to resolve the
+dispute amicably through negotiations for a period of thirty (30)
+calendar days from the date of written notice of the dispute.
+До подачи иска стороны обязуются попытаться урегулировать спор путём
+переговоров в течение тридцати (30) календарных дней с даты
+письменного уведомления о споре.
+
+9.4. Nothing in this section shall prevent the Licensor from seeking
+injunctive relief or any other interim measures in any jurisdiction
+where necessary to protect its intellectual property rights.
+Ничто в настоящем разделе не препятствует Правообладателю требовать
+обеспечительных мер или иных временных мер в любой юрисдикции, где
+это необходимо для защиты его прав интеллектуальной собственности.
+
+================================================================================
+10. COMMERCIAL LICENSING / КОММЕРЧЕСКОЕ ЛИЦЕНЗИРОВАНИЕ
+================================================================================
+
+Commercial use, modification, redistribution, sublicensing, or any use
+beyond the scope of this License requires a separate written agreement
+with the Licensor. For inquiries regarding commercial licensing,
+enterprise deployment, custom development, or integration, contact:
+
+Коммерческое использование, модификация, распространение,
+сублицензирование или любое использование за пределами настоящей
+Лицензии требуют заключения отдельного письменного соглашения с
+Правообладателем. По вопросам коммерческого лицензирования,
+корпоративного развертывания, заказной разработки или интеграции
+обращайтесь:
+
+    KVANTT LLC (ООО «КВАНТТ»)
+    ИНН: 5024262519
+    ОГРН: 1265000044748
+    Адрес: согласно ЕГРЮЛ (ОГРН 1265000044748)
+    Email: cp@lavinadb.com
+    Website: www.lavinadb.com
+
+================================================================================
+11. GENERAL PROVISIONS / ОБЩИЕ ПОЛОЖЕНИЯ
+================================================================================
+
+11.1. Entire Agreement. This License constitutes the entire agreement
+between You and the Licensor with respect to the Software and
+supersedes all prior or contemporaneous understandings, agreements,
+representations, and warranties, whether written or oral.
+Полнота соглашения. Настоящая Лицензия представляет собой полное
+соглашение между Вами и Правообладателем в отношении ПО и заменяет все
+предыдущие или одновременные договорённости, соглашения, заявления и
+гарантии, как письменные, так и устные.
+
+11.2. Severability. If any provision of this License is held to be
+invalid, illegal, or unenforceable, the remaining provisions shall
+continue in full force and effect.
+Делимость. Если какое-либо положение настоящей Лицензии будет признано
+недействительным, незаконным или не имеющим исковой силы, остальные
+положения сохраняют полную силу и действие.
+
+11.3. Waiver. No failure or delay by the Licensor in exercising any
+right under this License shall operate as a waiver thereof, nor shall
+any single or partial exercise of any right preclude any other or
+further exercise thereof.
+Отказ от права. Никакое неосуществление или задержка со стороны
+Правообладателя в осуществлении какого-либо права по настоящей
+Лицензии не является отказом от такого права, и никакое
+однократное или частичное осуществление какого-либо права не
+препятствует осуществлению любого другого или последующего права.
+
+11.4. Assignment. You may not assign or transfer this License or any
+rights hereunder without the prior written consent of the Licensor.
+The Licensor may freely assign this License without restriction.
+Уступка. Вы не вправе уступать или передавать настоящую Лицензию или
+какие-либо права по ней без предварительного письменного согласия
+Правообладателя. Правообладатель вправе свободно уступать настоящую
+Лицензию без ограничений.
+
+11.5. No Third-Party Beneficiaries. This License is for the sole
+benefit of You and the Licensor, and nothing herein shall confer any
+right or remedy on any third party.
+Отсутствие выгодоприобретателей. Настоящая Лицензия заключается
+исключительно в интересах Вас и Правообладателя, и ничто в ней не
+предоставляет никаких прав или средств правовой защиты третьим лицам.
+
+11.6. Headings. Headings are for convenience only and shall not affect
+the interpretation of this License.
+Заголовки. Заголовки приведены исключительно для удобства и не влияют
+на толкование настоящей Лицензии.
+
+11.7. Language. This License is executed in English and Russian. In
+case of any discrepancy between the two versions, the Russian version
+shall prevail for disputes governed by the laws of the Russian
+Federation, and the English version shall prevail for all other
+purposes.
+Язык. Настоящая Лицензия составлена на английском и русском языках. В
+случае каких-либо расхождений между двумя версиями русская версия
+имеет преимущественную силу для споров, регулируемых законодательством
+Российской Федерации, а английская версия имеет преимущественную силу
+во всех остальных случаях.
+
+================================================================================
+12. ACKNOWLEDGMENT / ПОДТВЕРЖДЕНИЕ
+================================================================================
+
+BY USING THE SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ THIS LICENSE,
+UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS. YOU
+FURTHER ACKNOWLEDGE THAT THIS LICENSE IS THE COMPLETE AND EXCLUSIVE
+STATEMENT OF THE AGREEMENT BETWEEN YOU AND THE LICENSOR, AND THAT IT
+SUPERSEDES ANY PROPOSAL OR PRIOR AGREEMENT, ORAL OR WRITTEN, AND ANY
+OTHER COMMUNICATIONS BETWEEN YOU AND THE LICENSOR RELATING TO THE
+SUBJECT MATTER OF THIS LICENSE.
+
+ИСПОЛЬЗУЯ ПО, ВЫ ПОДТВЕРЖДАЕТЕ, ЧТО ПРОЧИТАЛИ НАСТОЯЩУЮ ЛИЦЕНЗИЮ,
+ПОНИМАЕТЕ ЕЁ И СОГЛАШАЕТЕСЬ СОБЛЮДАТЬ ЕЁ УСЛОВИЯ. ВЫ ТАКЖЕ
+ПОДТВЕРЖДАЕТЕ, ЧТО НАСТОЯЩАЯ ЛИЦЕНЗИЯ ЯВЛЯЕТСЯ ПОЛНЫМ И
+ИСКЛЮЧИТЕЛЬНЫМ ИЗЛОЖЕНИЕМ СОГЛАШЕНИЯ МЕЖДУ ВАМИ И ПРАВООБЛАДАТЕЛЕМ И
+ЗАМЕНЯЕТ ЛЮБЫЕ ПРЕДЛОЖЕНИЯ ИЛИ ПРЕДЫДУЩИЕ СОГЛАШЕНИЯ, КАК УСТНЫЕ, ТАК
+И ПИСЬМЕННЫЕ, И ЛЮБЫЕ ИНЫЕ КОММУНИКАЦИИ МЕЖДУ ВАМИ И
+ПРАВООБЛАДАТЕЛЕМ, ОТНОСЯЩИЕСЯ К ПРЕДМЕТУ НАСТОЯЩЕЙ ЛИЦЕНЗИИ.
+
+================================================================================
+END OF LICENSE / КОНЕЦ ЛИЦЕНЗИИ
+================================================================================
+
+Licensor:  KVANTT LLC (ООО «КВАНТТ»)
+           ИНН: 5024262519
+           ОГРН: 1265000044748
+           Адрес: согласно ЕГРЮЛ (ОГРН 1265000044748)
+           Email: cp@lavinadb.com
+           Website: www.lavinadb.com
+
+Author:    Пузанов Андрей Анатольевич
+           (Puzanov Andrey Anatolyevich)
+
+Version:   0.8.0 (Reference Implementation)
+Watermark: v0.0
+Created:   12.11.2026
+Date:      2026
