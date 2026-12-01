@@ -266,6 +266,57 @@ Contact: cp@lavinadb.com · www.lavinadb.com · квантъ.рф
 
 ---
 
+## 📈 Результаты: что показывают тесты
+
+### Конкурентность (`bench_mixed.sh`)
+
+| Workers | LAVINA | SQLite | Turso |
+|---:|---:|---:|---:|
+| 1 | **54 054 ops/s** | 46 082 | 21 459 |
+| 4 | **70 422 ops/s** | 51 282 | 33 670 |
+| 8 | **52 356 ops/s** | 47 169 | 20 790 |
+
+### Crash recovery (раздел 6 отчёта)
+
+| Движок | Recovery | Verdict |
+|---|---:|---|
+| SQLite | 19 ms | PASS |
+| LAVINA | 61 ms | PASS |
+| Turso | 89 ms | PASS |
+
+### Cold start (`bench_footprint.sh`)
+
+| Движок | Startup | Бинарник | Idle RSS |
+|---|---:|---:|---:|
+| LAVINA | **12 ms** | 3.15 MB | 4 MB |
+| SQLite | 17 ms | 0.31 MB | 4 MB |
+| Turso | 20 ms | 103 MB | 22 MB |
+
+### TTFQ (`bench_ttfq.sh`)
+
+| Движок | trivial p50 | workload p50 |
+|---|---:|---:|
+| LAVINA | **9 ms** | 124 ms |
+| SQLite | 8 ms | 16 ms |
+| Turso | 17 ms | — (VERIFY_FAIL) |
+
+### UTF-8 (`bench_utf8.sh`)
+
+| Движок | ASCII | Кириллица |
+|---|---:|---:|
+| LAVINA | 45 ms | **45 ms** (одинаково) |
+| SQLite | 21 ms | 24 ms |
+
+### Фича-матрица (`bench_limits.sh`)
+
+```
+YES=4   PARTIAL=5   NO=4
+```
+
+Честно показывает, что работает, а что нет — без прикрас.
+
+---
+
 ## 🇬🇧 English
 
 ### What this is
@@ -464,6 +515,57 @@ SUSTAINED_ROWS=150000 \
 ```
 
 **Output:** `evidence/*.tsv` + console output with rankings.
+
+---
+
+### 📈 Results: what the tests show
+
+### Concurrency (`bench_mixed.sh`)
+
+| Workers | LAVINA | SQLite | Turso |
+|---:|---:|---:|---:|
+| 1 | **54,054 ops/s** | 46,082 | 21,459 |
+| 4 | **70,422 ops/s** | 51,282 | 33,670 |
+| 8 | **52,356 ops/s** | 47,169 | 20,790 |
+
+### Crash recovery (report section 6)
+
+| Engine | Recovery | Verdict |
+|---|---:|---|
+| SQLite | 19 ms | PASS |
+| LAVINA | 61 ms | PASS |
+| Turso | 89 ms | PASS |
+
+### Cold start (`bench_footprint.sh`)
+
+| Engine | Startup | Binary | Idle RSS |
+|---|---:|---:|---:|
+| LAVINA | **12 ms** | 3.15 MB | 4 MB |
+| SQLite | 17 ms | 0.31 MB | 4 MB |
+| Turso | 20 ms | 103 MB | 22 MB |
+
+### TTFQ (`bench_ttfq.sh`)
+
+| Engine | trivial p50 | workload p50 |
+|---|---:|---:|
+| LAVINA | **9 ms** | 124 ms |
+| SQLite | 8 ms | 16 ms |
+| Turso | 17 ms | — (VERIFY_FAIL) |
+
+### UTF-8 (`bench_utf8.sh`)
+
+| Engine | ASCII | Cyrillic |
+|---|---:|---:|
+| LAVINA | 45 ms | **45 ms** (identical) |
+| SQLite | 21 ms | 24 ms |
+
+### Feature matrix (`bench_limits.sh`)
+
+```
+YES=4   PARTIAL=5   NO=4
+```
+
+An honest view of what works and what does not — no sugar-coating.
 
 ---
 

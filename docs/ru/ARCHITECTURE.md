@@ -145,6 +145,39 @@ Undo log + single-writer:
 
 ---
 
+## Производительность архитектуры
+
+### Конкурентность
+
+| Слой | Механизм | Что даёт |
+|---|---|---|
+| Таблицы | `DashMap<u32, Arc<Table>>` | Sharded-блокировки, нет глобального мьютекса |
+| Строки | `RwLock<HashMap<...>>` на таблицу | Параллельное чтение, сериализованная запись |
+| Страницы | `Option<Arc<PageFile>>` | Общий доступ к файлу без копирования |
+
+**Результат:** 8 воркеров → **52 356 ops/s** (SQLite: 47 169, Turso: 20 790).
+Пик — 4 воркера: **70 422 ops/s**.
+
+### Транзакции
+
+Undo log + single-writer. `ROLLBACK` откатывает незафиксированные
+изменения за **61 ms** при 1000 строках (SQLite: 19 ms, Turso: 89 ms).
+
+### Cold start
+
+Async-first на Tokio, без dotenv/tracing при старте:
+**12 ms** медиана (SQLite: 17, Turso: 20).
+
+### Где узкие места
+
+| Проблема | Причина | Roadmap |
+|---|---|---|
+| Peak RSS 1.41× SQLite | `Vec<Value>` — heap на ячейку | Arena allocator |
+| Single-row INSERT 2.35× | Per-row HashMap insert | Batched insert |
+| GROUP BY 2.14× | Hash map без pre-allocation | Streaming aggregates |
+
+---
+
 ## Что НЕ входит в MVP
 
 | Возможность | Статус |

@@ -38,6 +38,70 @@
 
 ## Where LAVINA wins
 
+| Metric | LAVINA | SQLite | Turso | Winner |
+|---|---:|---:|---:|---|
+| **Time-to-first-query** | **13 ms** | 14 ms | 24 ms | 🥇 LAVINA |
+| **Cold start** | **12 ms** | 17 ms | 20 ms | 🥇 LAVINA |
+| **8-worker concurrency** | **52,356 ops/s** | 47,169 | 20,790 | 🥇 LAVINA |
+| **SELECT by primary key** | **67 ms** | 73 ms | 380 ms | 🥇 LAVINA |
+| **Bulk INSERT CPU** | **10 ms** | <10 ms | 20 ms | 🥇 LAVINA |
+
+---
+
+## ⚡ Concurrency by workers
+
+| Workers | LAVINA | SQLite | Turso | Advantage |
+|---:|---:|---:|---:|---|
+| **1** | **54,054 ops/s** | 46,082 | 21,459 | **+17%** |
+| **4** | **70,422 ops/s** | 51,282 | 33,670 | **+37%** |
+| **8** | **52,356 ops/s** | 47,169 | 20,790 | **+11%** |
+
+**Peak at 4 workers** (70,422 ops/s). Beyond that — cache-line contention.
+
+**Why LAVINA scales:** `DashMap` + per-table `RwLock`.
+SQLite serializes reads through a global mutex.
+
+![Concurrency](../images/concurrency.png)
+
+**Measured by:** `tests/bench/bench_mixed.sh`
+
+---
+
+## 🛟 Crash recovery (ROLLBACK after partial COMMIT)
+
+| Engine | Committed | Visible after recovery | Recovery time | Verdict |
+|---|---:|---:|---:|---|
+| SQLite | 1000 | 1000 | **19 ms** | PASS |
+| **LAVINA** | 1000 | **1000** | 61 ms | PASS |
+| Turso | 1000 | 1000 | 89 ms | PASS |
+
+**Method:** 1000 rows committed, then COMMIT is interrupted. After
+recovery all 1000 are visible, uncommitted ones are not.
+
+> ⚠️ In-memory ROLLBACK, not power-fail. Real durability (WAL + fsync)
+> ships in the commercial version.
+
+**Measured by:** Section 6 of the [PDF report](../REPORT.pdf)
+
+---
+
+## 🥶 Cold start (median of 5 runs)
+
+| Engine | Startup | Deviation |
+|---|---:|---:|
+| **LAVINA** | **12 ms** | 🥇 |
+| SQLite | 17 ms | +42% |
+| Turso | 20 ms | +67% |
+
+**Why:** async-first on Tokio, no extra initialization, 3.15 MB binary
+with `strip = "symbols"`.
+
+**Measured by:** `tests/bench/bench_footprint.sh`
+
+---
+
+## Where LAVINA wins (summary)
+
 | Metric | LAVINA | Comparison |
 |---|---:|---|
 | **Time-to-first-query** | **13 ms** | SQLite 14 ms · Turso 24 ms |

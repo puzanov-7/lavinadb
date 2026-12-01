@@ -145,6 +145,39 @@ Parameter binding via task-local:
 
 ---
 
+## Architectural performance
+
+### Concurrency
+
+| Layer | Mechanism | What it gives |
+|---|---|---|
+| Tables | `DashMap<u32, Arc<Table>>` | Sharded locks, no global mutex |
+| Rows | `RwLock<HashMap<...>>` per table | Parallel reads, serialized writes |
+| Pages | `Option<Arc<PageFile>>` | Shared file access without copying |
+
+**Result:** 8 workers → **52,356 ops/s** (SQLite: 47,169, Turso: 20,790).
+Peak at 4 workers: **70,422 ops/s**.
+
+### Transactions
+
+Undo log + single-writer. `ROLLBACK` reverts uncommitted changes in
+**61 ms** for 1000 rows (SQLite: 19 ms, Turso: 89 ms).
+
+### Cold start
+
+Async-first on Tokio, no dotenv/tracing at startup:
+**12 ms** median (SQLite: 17, Turso: 20).
+
+### Where the bottlenecks are
+
+| Issue | Cause | Roadmap |
+|---|---|---|
+| Peak RSS 1.41× SQLite | `Vec<Value>` — heap per cell | Arena allocator |
+| Single-row INSERT 2.35× | Per-row HashMap insert | Batched insert |
+| GROUP BY 2.14× | Hash map without pre-allocation | Streaming aggregates |
+
+---
+
 ## What's NOT in the MVP
 
 | Capability | Status |
