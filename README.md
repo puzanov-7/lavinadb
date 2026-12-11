@@ -4,19 +4,19 @@
 
 # LAVINA
 
-### Первая встраиваемая SQL-СУБД на 100% безопасном Rust
+### LAVINA — встраиваемое ядро + гибридная серверная СУБД на 100% безопасном Rust
 ### без C-зависимостей и unsafe-блоков
 
-**The first embedded SQL database written entirely in safe Rust — zero C dependencies, zero unsafe blocks.**
+**LAVINA — embedded kernel + hybrid server database written entirely in safe Rust — zero C dependencies, zero unsafe blocks.**
 
 [![Rust](https://img.shields.io/badge/Rust-1.85%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![unsafe: 0](https://img.shields.io/badge/unsafe-0-brightgreen)](#-безопасность--safety)
 [![C deps: 0](https://img.shields.io/badge/C_dependencies-0-brightgreen)](#-безопасность--safety)
 [![LOC](https://img.shields.io/badge/LOC-12_000-blue)]()
 [![License](https://img.shields.io/badge/License-Proprietary-red)](LICENSE)
-[![Docker](https://img.shields.io/badge/ghcr.io-lavinadb-2496ED?logo=docker&logoColor=white)](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)
+[![Docker](https://img.shields.io/badge/ghcr.io-lavina-enterprise-2496ED?logo=docker&logoColor=white)](https://github.com/puzanov-7/lavina-enterprise/pkgs/container/lavina-enterprise)
 
-[🌐 www.lavinadb.com](https://www.lavinadb.com) ·
+[🌐 www.квантъ.рф](https://www.квантъ.рф) ·
 [🏢 Собственник / Owner: квантъ.рф](https://квантъ.рф) ·
 [📄 Отчёт / Report (PDF)](docs/REPORT.pdf) ·
 [🇬🇧 English below](#-english)
@@ -62,8 +62,8 @@ B-tree индексы, трёхзначная логика.
 | Режим | Статус | Что даёт |
 |---|---|---|
 | **In-memory** | ✅ **В этом репозитории** | Максимальная скорость, мгновенный старт |
-| **Гибрид RAM + диск** | 🔒 **Коммерческая (beta)** | WAL + fsync, durability, snapshot |
-| **HTAP** | 🔒 **Коммерческая (beta)** | OLTP + OLAP в одном движке |
+| **Гибрид RAM + диск** | 🔒 **Enterprise** | WAL + fsync, durability, snapshot |
+| **HTAP** | 🔒 **Enterprise** | OLTP + OLAP в одном движке |
 
 ### Что в этом репозитории
 
@@ -164,12 +164,33 @@ SQLite сериализует чтения через глобальный мь�
 
 ---
 
-### 🔒 Коммерческая версия (beta)
+### 🔒 Коммерческая версия — LAVINA 1.0.0 Enterprise
 
-In-memory ядро — это только начало. Полный продукт включает:
+**Гибридная серверная СУБД**, работающая в production с декабря 2026 года.
+Обслуживает аналитическую платформу ГРЭТА: 20 796 прогнозов, 278 ledger-транзакций, ~240 RPS на чтение.
 
-| Модуль | Что даёт |
+**В отличие от reference-ядра в этом репозитории, Enterprise-версия — это полноценный сервер:**
+
+| Модуль | Что делает |
 |---|---|
+| **Гибридный HTAP** | OLTP + OLAP в одном движке, без ETL |
+| **WAL + per-request fsync** | `execute_durable()` — RPO = 0 для финансовых операций |
+| **Snapshot + checkpoint** | Восстановление за секунды, защита от потери строк |
+| **Дисковое хранение** | Page-based storage, горячее/холодное с кэшем в RAM |
+| **ACID через компенсирующие транзакции** | double-entry ledger, per-user мьютексы, фоновая сверка |
+| **Репликация** | Потоковая через OpLog (WAL-стриминг) |
+| **Бэкапы** | Полные + инкрементальные с gzip-компрессией |
+| **Шифрование PII** | AES-GCM, персональные данные в отдельном модуле |
+| **Лицензирование** | Offline-проверка Ed25519-подписью |
+| **Rate limiting** | Token bucket per-IP и per-user |
+| **BI-модуль** | Дашборды, тренды, когорты, воронки |
+| **Analytics** | Встроенные агрегации и временные ряды |
+| **SSE + WebSocket** | Real-time push и стриминг логов |
+
+📧 [llc-kvantt@yandex.ru](mailto:llc-kvantt@yandex.ru) · 🌐 [www.квантъ.рф](https://www.квантъ.рф)
+
+
+---|---|
 | 💾 **WAL + fsync** | ACID-durability, power-fail safety |
 | 💾 **Snapshot** | Мгновенное восстановление состояния |
 | ⚡ **Гибрид RAM + диск** | Горячее в памяти, холодное на диске |
@@ -180,7 +201,7 @@ In-memory ядро — это только начало. Полный проду
 | 🔌 **UDF + плагины** | Пользовательские функции, custom storage |
 
 **Статус:** закрытая бета — по договору с KVANTT LLC.
-📧 [cp@lavinadb.com](mailto:cp@lavinadb.com) · 🌐 [www.lavinadb.com](https://www.lavinadb.com)
+📧 [cp@квантъ.рф](mailto:cp@квантъ.рф) · 🌐 [www.квантъ.рф](https://www.квантъ.рф)
 
 ---
 
@@ -208,7 +229,7 @@ ldd target/release/lavina                 # → только libc/libm/libgcc_s
 **Требования:** Rust 1.85+ ([rustup.rs](https://rustup.rs))
 
 ```bash
-git clone https://github.com/puzanov-7/lavinadb.git
+git clone https://github.com/puzanov-7/lavina-enterprise.git
 cd lavinadb
 
 cargo build --release
@@ -256,14 +277,14 @@ cargo run --release --example txn      # COMMIT + ROLLBACK
 
 ### 🐳 Docker
 
-Готовый образ: **[ghcr.io/puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)**
+Готовый образ: **[ghcr.io/puzanov-7/lavina-enterprise](https://github.com/puzanov-7/lavina-enterprise/pkgs/container/lavina-enterprise)**
 
 ```bash
 # Запустить REPL
-docker run --rm -it ghcr.io/puzanov-7/lavinadb:0.8.0
+docker run --rm -it ghcr.io/puzanov-7/lavina-enterprise:0.8.0
 
 # Выполнить SQL из stdin
-echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavinadb:0.8.0
+echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavina-enterprise:0.8.0
 
 # Собрать локально
 docker build -t lavina:0.8.0 .
@@ -367,7 +388,7 @@ Author: Пузанов Андрей Анатольевич (Puzanov Andrey Anato
 сдавать в аренду, модифицировать для распространения, коммерческое
 использование, production-развёртывание, SaaS.
 
-**Коммерческая лицензия:** [cp@lavinadb.com](mailto:cp@lavinadb.com)
+**Коммерческая лицензия:** [cp@квантъ.рф](mailto:cp@квантъ.рф)
 
 ---
 
@@ -375,11 +396,11 @@ Author: Пузанов Андрей Анатольевич (Puzanov Andrey Anato
 
 | | |
 |---|---|
-| 🌐 **Сайт продукта** | [www.lavinadb.com](https://www.lavinadb.com) |
-| 📧 **Электронная почта** | [cp@lavinadb.com](mailto:cp@lavinadb.com) |
+| 🌐 **Сайт продукта** | [www.квантъ.рф](https://www.квантъ.рф) |
+| 📧 **Электронная почта** | [cp@квантъ.рф](mailto:cp@квантъ.рф) |
 | 🏢 **Собственник** | [квантъ.рф](https://квантъ.рф) · ООО «КВАНТТ» |
 | 👤 **Автор** | Пузанов Андрей Анатольевич |
-| 🐙 **GitHub** | [puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb) |
+| 🐙 **GitHub** | [puzanov-7/lavina-enterprise](https://github.com/puzanov-7/lavina-enterprise) |
 
 ---
 
@@ -420,8 +441,8 @@ GRETA source (public part): [github.com/puzanov-7/greta](https://github.com/puza
 | Mode | Status | What it brings |
 |---|---|---|
 | **In-memory** | ✅ **This repository** | Maximum speed, instant start |
-| **Hybrid RAM + disk** | 🔒 **Commercial (beta)** | WAL + fsync, durability, snapshot |
-| **HTAP** | 🔒 **Commercial (beta)** | OLTP + OLAP in one engine |
+| **Hybrid RAM + disk** | 🔒 **Enterprise** | WAL + fsync, durability, snapshot |
+| **HTAP** | 🔒 **Enterprise** | OLTP + OLAP in one engine |
 
 ### What's in this repository
 
@@ -522,12 +543,34 @@ ones must not.
 
 ---
 
-### 🔒 Commercial version (beta)
+### 🔒 Enterprise version — LAVINA 1.0.0 Enterprise
 
-The in-memory kernel is only the beginning. The full product includes:
+**Hybrid server-side database**, in production since December 2026.
+Powers the GRETA analytics platform: 20,796 predictions, 278 ledger transactions, ~240 RPS reads.
 
-| Module | What it brings |
+**Unlike the reference kernel in this repo, Enterprise is a full server:**
+
+| Module | Purpose |
 |---|---|
+| **Hybrid HTAP** | OLTP + OLAP in one engine, no ETL |
+| **WAL + per-request fsync** | `execute_durable()` — RPO = 0 for financial ops |
+| **Snapshot + checkpoint** | Fast recovery, no lost rows |
+| **Disk storage** | Page-based, hot/cold with RAM cache |
+| **ACID via compensating txs** | double-entry ledger, per-user mutexes, background audit |
+| **Replication** | Streaming via OpLog (WAL streaming) |
+| **Backups** | Full + incremental with gzip |
+| **PII encryption** | AES-GCM, isolated module |
+| **Licensing** | Offline Ed25519-verified |
+| **Rate limiting** | Token bucket per-IP / per-user |
+| **BI module** | Dashboards, trends, cohorts, funnels |
+| **Analytics** | Built-in aggregations and time series |
+| **SSE + WebSocket** | Real-time push and log streaming |
+
+📧 [llc-kvantt@yandex.ru](mailto:llc-kvantt@yandex.ru) · 🌐 [www.квантъ.рф](https://www.квантъ.рф)
+
+---
+
+---|---|
 | 💾 **WAL + fsync** | ACID durability, power-fail safety |
 | 💾 **Snapshot** | Instant state recovery |
 | ⚡ **Hybrid RAM + disk** | Hot data in memory, cold on disk |
@@ -538,7 +581,7 @@ The in-memory kernel is only the beginning. The full product includes:
 | 🔌 **UDF + plugins** | User functions, custom storage |
 
 **Status:** closed beta — by agreement with KVANTT LLC.
-📧 [cp@lavinadb.com](mailto:cp@lavinadb.com) · 🌐 [www.lavinadb.com](https://www.lavinadb.com)
+📧 [cp@квантъ.рф](mailto:cp@квантъ.рф) · 🌐 [www.квантъ.рф](https://www.квантъ.рф)
 
 ---
 
@@ -566,7 +609,7 @@ ldd target/release/lavina                 # → only libc/libm/libgcc_s
 **Requirements:** Rust 1.85+ ([rustup.rs](https://rustup.rs))
 
 ```bash
-git clone https://github.com/puzanov-7/lavinadb.git
+git clone https://github.com/puzanov-7/lavina-enterprise.git
 cd lavinadb
 
 cargo build --release
@@ -614,14 +657,14 @@ cargo run --release --example txn      # COMMIT + ROLLBACK
 
 ### 🐳 Docker
 
-Prebuilt image: **[ghcr.io/puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb/pkgs/container/lavinadb)**
+Prebuilt image: **[ghcr.io/puzanov-7/lavina-enterprise](https://github.com/puzanov-7/lavina-enterprise/pkgs/container/lavina-enterprise)**
 
 ```bash
 # Start REPL
-docker run --rm -it ghcr.io/puzanov-7/lavinadb:0.8.0
+docker run --rm -it ghcr.io/puzanov-7/lavina-enterprise:0.8.0
 
 # Execute SQL from stdin
-echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavinadb:0.8.0
+echo "SELECT 1;" | docker run --rm -i ghcr.io/puzanov-7/lavina-enterprise:0.8.0
 
 # Build locally
 docker build -t lavina:0.8.0 .
@@ -722,7 +765,7 @@ You may read, study, compile and run locally, use in academic or research
 settings. You may NOT copy, distribute, sublicense, sell, rent, modify for
 distribution, use commercially, deploy in production, or offer as SaaS.
 
-**Commercial licensing:** [cp@lavinadb.com](mailto:cp@lavinadb.com)
+**Commercial licensing:** [cp@квантъ.рф](mailto:cp@квантъ.рф)
 
 ---
 
@@ -730,11 +773,11 @@ distribution, use commercially, deploy in production, or offer as SaaS.
 
 | | |
 |---|---|
-| 🌐 **Product website** | [www.lavinadb.com](https://www.lavinadb.com) |
-| 📧 **Email** | [cp@lavinadb.com](mailto:cp@lavinadb.com) |
+| 🌐 **Product website** | [www.квантъ.рф](https://www.квантъ.рф) |
+| 📧 **Email** | [cp@квантъ.рф](mailto:cp@квантъ.рф) |
 | 🏢 **Owner** | [квантъ.рф](https://квантъ.рф) · KVANTT LLC |
 | 👤 **Author** | Puzanov Andrey Anatolyevich |
-| 🐙 **GitHub** | [puzanov-7/lavinadb](https://github.com/puzanov-7/lavinadb) |
+| 🐙 **GitHub** | [puzanov-7/lavina-enterprise](https://github.com/puzanov-7/lavina-enterprise) |
 
 ---
 
